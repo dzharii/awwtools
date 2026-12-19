@@ -50,7 +50,6 @@ set(SOURCES          # All .cpp files in src/
     src/internal/aww-tag.cpp
     src/internal/aww-term.cpp
     src/internal/aww-toast.cpp
-    src/internal/aww-api.cpp
     src/internal/aww-stuff.cpp
     
     #nf78vfbcr2j new aww tool? add sources here!
@@ -83,10 +82,6 @@ set(TESTFILES        # All .cpp files in tests/
 )
 set(LIBRARY_NAME libawwtools)  # Default name for the library built from src/*.cpp (change if you wish)
 
-## Third-party
-# https://github.com/nlohmann/json
-set(JSON_BuildTests OFF CACHE INTERNAL "")
-
 # --------------------------------------------------------------------------------
 #                            Build! (Change as needed)
 # --------------------------------------------------------------------------------
@@ -98,7 +93,6 @@ add_library(${LIBRARY_NAME} OBJECT ${SOURCES})
 target_include_directories(${LIBRARY_NAME} PUBLIC
     ${PROJECT_SOURCE_DIR}/src
     ${CMAKE_CURRENT_SOURCE_DIR}/third-party/clip-1.5
-    ${CMAKE_CURRENT_SOURCE_DIR}/third-party/yhirose_cpp-httplib_dbc4af8/include
 )
 
 # we add the sub-directories that we want CMake to scan
@@ -114,17 +108,6 @@ FetchContent_Declare(
 )
 
 FetchContent_MakeAvailable(awwlib)
-
-
-
-
-## nlohmann_json
-FetchContent_Declare(
-    json
-    URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
-    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
-)
-FetchContent_MakeAvailable(json)
 
 ## fmt
 FetchContent_Declare(
@@ -152,7 +135,6 @@ target_link_libraries(
     awwlib
     doctest
     clip
-    nlohmann_json::nlohmann_json
     fmt::fmt
     spdlog::spdlog
 )
@@ -256,12 +238,6 @@ target_link_libraries(aww-tag PRIVATE ${LIBRARY_NAME})  # Link the executable to
 target_set_warnings(aww-tag ENABLE ALL AS_ERROR ALL DISABLE Annoying) # Set warnings (if needed).
 target_enable_lto(aww-tag optimized)  # enable link-time-optimization if available for non-debug configurations
 
-## aww-api
-add_executable(aww-api app/aww-api.cpp)   # Name of exec. and location of file.
-target_link_libraries(aww-api PRIVATE ${LIBRARY_NAME})  # Link the executable to library (if it uses it).
-target_set_warnings(aww-api ENABLE ALL AS_ERROR ALL DISABLE Annoying) # Set warnings (if needed).
-target_enable_lto(aww-api optimized)  # enable link-time-optimization if available for non-debug configurations
-
 ## aww-stuff
 add_executable(aww-stuff app/aww-stuff.cpp)   # Name of exec. and location of file.
 target_link_libraries(aww-stuff PRIVATE ${LIBRARY_NAME})  # Link the executable to library (if it uses it).
@@ -285,7 +261,6 @@ set(PROJECTS
     aww-create
     aww-guid
     aww-tag
-    aww-api
     aww-stuff
     
     #9x1eam6faab new aww tool? add entry here!

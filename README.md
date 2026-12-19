@@ -65,13 +65,45 @@ I am moving to C99. I am rewriting and refactoring from scratch in C. It is fun.
   [nng.nanomsg.org](https://nng.nanomsg.org/RATIONALE.html)  
   He writes that he was dissatisfied with the ZeroMQ licensing model and the C++ baggage that came with it. In other words, avoiding C++ features (and sticking to plain C) eliminated unwanted complexity and made the library easier to embed and maintain.
 
+**Build & Configuration**
+
+Requires CMake 3.22+, Git, and a C++20 compiler. Build scripts read `BUILD_DIR_BASE` from `.env` (default `build`) and place binaries and `unit_tests` in `<BUILD_DIR_BASE>-<os>-<type>/bin/`.
+
+Windows (PowerShell):
+
+```powershell
+winget install -e --id Kitware.CMake
+winget install -e --id Git.Git
+# Install Visual Studio 2022 or Build Tools with "Desktop development with C++"
+
+git clone https://github.com/dzharii/awwtools.git
+cd awwtools
+.\cmake-b-release.cmd   # or .\cmake-b-debug.cmd
+```
+
+Linux (Debian/Ubuntu):
+
+```bash
+sudo apt update && sudo apt install -y build-essential git cmake
+
+git clone https://github.com/dzharii/awwtools.git
+cd awwtools
+./cmake-b-release.sh    # or ./cmake-b-debug.sh
+```
+
+**Dependencies:** CMake `FetchContent` pulls `awwlib` (orphan branch `vendor-2026-12-19` in this repository), `fmt` (`11.2.0`), and `spdlog` (`v1.17.0`). `clip-1.5` and Windows-only `wintoast-5e441fd` are vendored in `third-party/`.
+
+> **Hint (`awwlib` edits):** To inspect or modify `awwlib` locally without disturbing your main checkout, add a worktree for the vendor branch and point CMake at it:
+> ```bash
+> git worktree add ../awwtools-vendor-2026-12-19 vendor-2026-12-19
+> cmake -B build-linux-release -S . -DCMAKE_BUILD_TYPE=RELEASE -DFETCHCONTENT_SOURCE_DIR_AWWLIB=../awwtools-vendor-2026-12-19
+> ```
+
 **Thank you:**
 
 - 💖 [bsamseth/cpp-project: Boiler plate template for C++ projects, with CMake, Doctest, Travis CI, Appveyor, Github Actions and coverage reports.](https://github.com/bsamseth/cpp-project)
 - [Lua](https://www.lua.org/) is a free and open-source project by Roberto Ierusalimschy and the rest of the [Lua team](https://www.lua.org/authors.html).
 - [Clip Library](https://github.com/dacap/clip) by David Capello is a library to copy/retrieve content to/from the clipboard/pasteboard.
 - [{fmt}](https://github.com/fmtlib/fmt) is an open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.
-- [nlohmann/json](https://github.com/nlohmann/json) library is a C++ library that simplifies working with JSON, allowing seamless parsing, serialization, and manipulation of JSON data with an intuitive, modern interface.
 - [spdlog](https://github.com/gabime/spdlog) library is a fast, header-only C++ logging library that supports both synchronous and asynchronous logging, offering a simple, extensible API for high-performance logging with various formatting options and output targets.
 - [WinToast](https://github.com/mohabouje/WinToast) is a lightweight C++ library for displaying native Windows toast notifications with customizable templates and event handling.
-- [cpr](https://github.com/libcpr/cpr) is a C++ library that provides a simple wrapper around libcurl, enabling developers to perform HTTP requests with an intuitive and modern interface.
