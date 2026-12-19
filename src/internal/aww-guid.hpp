@@ -22,13 +22,6 @@ public:
   virtual bool clipboard_set_text(const std::string& text) = 0;
 
   /**
-   * Show a notification.
-   * @param title The title of the notification.
-   * @param message The message of the notification.
-   */
-  virtual void show_notification(const std::string& title, const std::string& message) = 0;
-
-  /**
    * @brief Get a GUID (Globally Unique Identifier) as a string. (aww tag #r1g7g8d2k1)
    * @return aww::result<std::string> containing the GUID or an error.
    */
@@ -39,10 +32,6 @@ class aww_guid_io_dependencies : public aww_guid_io_dependencies_interface {
 public:
   bool clipboard_set_text(const std::string& text) override {
     return clip::set_text(text);
-  }
-
-  void show_notification(const std::string& title, const std::string& message) override {
-    aww::os::actions::show_notification(title, message);
   }
 
   aww::result<std::string> os_get_guid() override {

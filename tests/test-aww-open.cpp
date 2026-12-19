@@ -24,19 +24,6 @@ public:
     launch_file_called += 1;
     return launch_file_stub(filePath);
   }
-
-  // show_notification_stub
-  std::function<void(const std::string&, const std::string&)> show_notification_stub =
-      [this](const std::string& title, const std::string& message) {
-        // empty
-      };
-
-  int show_notification_called = 0;
-
-  void show_notification(const std::string& title, const std::string& message) override {
-    show_notification_called += 1;
-    show_notification_stub(title, message);
-  }
 };
 
 TEST_CASE("aww_open_main success") {
@@ -47,7 +34,6 @@ TEST_CASE("aww_open_main success") {
 
   CHECK(result == 0);                        // Should succeed
   CHECK(deps.launch_file_called == 1);       // launch_file function should be called once
-  CHECK(deps.show_notification_called == 1); // show_notification function should be called once
 }
 
 TEST_CASE("aww_open_main launch_file failure") {
@@ -61,5 +47,4 @@ TEST_CASE("aww_open_main launch_file failure") {
 
   CHECK(result == 1);                        // Should fail
   CHECK(deps.launch_file_called == 1);       // launch_file function should be called once
-  CHECK(deps.show_notification_called == 1); // show_notification function should be called once
 }

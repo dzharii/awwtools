@@ -23,7 +23,19 @@
 
 # aww-tools changelog
 
+## 2026-12-19 — Cleanup & breaking removals
 
+High-level cleanup to drop unfinished experiments, unreliable features, and unused tooling/dependencies.
+
+- **Breaking — Removed desktop notifications (`aww-toast`, `aww-banner`, `--aww-no-notifications`, WinToast):**
+  Notification tooling wasn't always installed on Linux, Windows toast notifications were suppressed by the OS and did not work reliably, and `aww-banner` was only an experiment. Removing notifications also drops the WinToast dependency and simplifies the remaining CLI tools.
+- **Breaking — Removed `aww-api`:**
+  An unfinished prototype that was never useful. Removed along with unused HTTP/JSON dependencies and references (`cpp-httplib`, `nlohmann/json`, `cpr`).
+- **General cleanup:**
+  - Removed `.clang-format` after deciding not to use auto-formatting.
+  - Removed obsolete setup, editor, and archive folders (`.vscode`, `dev_setup`, `dead_code`).
+  - Consolidated concise Windows/Linux build instructions, dependency overview, and the `vendor-2026-12-19` `awwlib` worktree hint into `README.md`.
+- **Kept intentionally:** `aww-stuff` remains in the project because it still contains useful test code.
 
 ## 2025-08-05 🚩 TODO aww text
 

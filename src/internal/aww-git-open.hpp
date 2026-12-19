@@ -56,13 +56,6 @@ public:
    * @return Aww::Result indicating the success or failure of the operation.
    */
   virtual inline aww::Result launch_file_in_browser(const std::string& url) = 0;
-
-  /**
-   * Show a notification.
-   * @param title The title of the notification.
-   * @param message The message of the notification.
-   */
-  virtual void show_notification(const std::string& title, const std::string& message) = 0;
 };
 
 class aww_git_open_io_dependencies : public aww_git_open_io_dependencies_interface {
@@ -90,10 +83,6 @@ public:
 
   inline aww::Result launch_file_in_browser(const std::string& url) override {
     return aww::os::actions::launch_file(url);
-  }
-
-  void show_notification(const std::string& title, const std::string& message) override {
-    aww::os::actions::show_notification(title, message);
   }
 };
 

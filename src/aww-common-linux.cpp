@@ -61,26 +61,6 @@ aww::Result launch_file(const std::string& path) {
   }
   return aww::Result::fail("xdg-open failed");
 }
-
-/**
- * @brief Shows system notification. (aww tag #20250511c4)
- */
-aww::Result show_notification(const std::string& title, const std::string& message) {
-  // check title is null
-  if (title.empty()) {
-    return aww::Result::fail("Argument title is empty");
-  }
-  // check message is null
-  if (message.empty()) {
-    return aww::Result::fail("Argument message is empty");
-  }
-  std::string command = "notify-send \"" + title + "\" \"" + message + "\"";
-  int result = std::system(command.c_str());
-  if (result != 0) {
-    return aww::Result::fail("notify-send failed");
-  }
-  return aww::Result::ok();
-}
 } // namespace aww::os::actions
 
 namespace aww::fs {

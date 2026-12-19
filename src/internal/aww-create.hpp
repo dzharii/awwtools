@@ -68,13 +68,6 @@ public:
    */
   virtual inline aww::Result fs_write_lines(const std::filesystem::path& filePath,
                                             const std::vector<std::string>& lines) = 0;
-
-  /**
-   * Show a notification with the specified title and message.
-   * @param title The title of the notification.
-   * @param message The message of the notification.
-   */
-  virtual void show_notification(const std::string& title, const std::string& message) = 0;
 };
 
 class aww_create_io_dependencies : public aww_create_io_dependencies_interface {
@@ -106,10 +99,6 @@ public:
   inline aww::Result fs_write_lines(const std::filesystem::path& filePath,
                                     const std::vector<std::string>& lines) override {
     return aww::fs::write_lines(filePath, lines);
-  }
-
-  void show_notification(const std::string& title, const std::string& message) override {
-    aww::os::actions::show_notification(title, message);
   }
 };
 

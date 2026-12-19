@@ -21,19 +21,6 @@ public:
     return clipboard_set_text_stub(text);
   }
 
-  // show_notification_stub
-  std::function<void(const std::string&, const std::string&)> show_notification_stub =
-      [this](const std::string& title, const std::string& message) {
-        // empty
-      };
-
-  int show_notification_called = 0;
-
-  void show_notification(const std::string& title, const std::string& message) override {
-    show_notification_called += 1;
-    show_notification_stub(title, message);
-  }
-
   const std::string DEFAULT_GUID = "c7efc0ee-9dc7-463e-a708-ac614794071f";
   std::function<aww::result<std::string>()> os_get_guid_stub = [this]() -> aww::result<std::string> {
     return aww::result<std::string>::ok(DEFAULT_GUID);
@@ -58,7 +45,6 @@ TEST_CASE("aww_guid_main success") {
 
   CHECK(result == 0);                         // Should succeed
   CHECK(deps.clipboard_set_text_called == 1); // Clipboard set text function should be called once
-  CHECK(deps.show_notification_called == 1);  // Show notification function should be called once
   CHECK(deps.os_get_guid_called == 1);        // os_get_guid function should be called once
 }
 
@@ -73,7 +59,6 @@ TEST_CASE("aww_guid_main os_get_guid failure") {
 
   CHECK(result == 1);                         // Should fail
   CHECK(deps.clipboard_set_text_called == 0); // Clipboard set text function should not be called
-  CHECK(deps.show_notification_called == 0);  // Show notification function should not be called
   CHECK(deps.os_get_guid_called == 1);        // os_get_guid function should be called once
 }
 
@@ -88,6 +73,5 @@ TEST_CASE("aww_guid_main clipboard_set_text failure") {
 
   CHECK(result == 1);                         // Should fail
   CHECK(deps.clipboard_set_text_called == 1); // Clipboard set text function should be called once
-  CHECK(deps.show_notification_called == 1);  // Show notification function should be called once
   CHECK(deps.os_get_guid_called == 1);        // os_get_guid function should be called once
 }

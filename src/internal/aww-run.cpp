@@ -22,7 +22,6 @@ int aww_run_main(const std::vector<std::string>& cmdArgs) {
   auto mutableCmdArgs = cmdArgs;
 
   bool noLogging = aww::erase_flag_from_args(mutableCmdArgs, aww::constants::CMD_FLAG_NO_LOGGING);
-  bool noNotifications = aww::erase_flag_from_args(mutableCmdArgs, aww::constants::CMD_FLAG_NO_NOTIFICATIONS);
 
   // Configure spdlog based on the flag
   if (noLogging) {
@@ -86,10 +85,6 @@ int aww_run_main(const std::vector<std::string>& cmdArgs) {
       auto end = std::chrono::high_resolution_clock::now();
       auto duration = std::chrono::duration_cast<std::chrono::milliseconds>(end - start);
       spdlog::warn("Lua script execution took {}ms", duration.count());
-
-      if (!noNotifications) {
-        aww::os::actions::show_notification("aww run", "Lua script finished successfully");
-      }
       return 0;
     }
 
@@ -151,14 +146,7 @@ int aww_run_main(const std::vector<std::string>& cmdArgs) {
   spdlog::warn("Command took {}ms", duration.count());
 
   if (exitCode != 0) {
-    if (!noNotifications) {
-      aww::os::actions::show_notification("aww run", "Failed to run command");
-    }
     spdlog::error("Failed to run command: '{}'; ErrorCode: {}", cmd, exitCode);
-  } else {
-    if (!noNotifications) {
-      aww::os::actions::show_notification("aww run", "The command finished successfully");
-    }
   }
 
   return exitCode;

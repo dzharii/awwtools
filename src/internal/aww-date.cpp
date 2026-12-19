@@ -14,7 +14,6 @@ int aww_date_main(const std::vector<std::string>& cmdArgs, aww_date_io_dependenc
   auto mutable_cmd_args = cmdArgs;
 
   bool no_logging_flag = aww::erase_flag_from_args(mutable_cmd_args, aww::constants::CMD_FLAG_NO_LOGGING);
-  bool no_notifications_flag = aww::erase_flag_from_args(mutable_cmd_args, aww::constants::CMD_FLAG_NO_NOTIFICATIONS);
 
   // Configure spdlog based on the flag
   if (no_logging_flag) {
@@ -35,15 +34,8 @@ int aww_date_main(const std::vector<std::string>& cmdArgs, aww_date_io_dependenc
   }
   if (deps.clipboard_set_text(result)) {
     spdlog::info("Copied to clipboard: {}", result);
-
-    if (!no_notifications_flag) {
-      deps.show_notification("aww date", "The date has been copied to the clipboard");
-    }
   } else {
     spdlog::error("Failed to copy to clipboard: {}", result);
-    if (!no_notifications_flag) {
-      deps.show_notification("aww date", "Failed to copy the date to the clipboard");
-    }
     return 1;
   }
 

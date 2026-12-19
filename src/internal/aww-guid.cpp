@@ -17,11 +17,9 @@ int aww_guid_main([[maybe_unused]] const std::vector<std::string>& cmdArgs, aww_
   const std::string& guid = guid_result.value();
   if (!deps.clipboard_set_text(guid)) {
     std::cout << "Failed to copy to clipboard:\n" << guid << "\n";
-    deps.show_notification("aww guid", "Failed to copy the guid to the clipboard");
     return 1;
   }
   std::cout << "Copied to clipboard:\n" << guid << "\n";
-  deps.show_notification("aww guid", "The guid has been copied to the clipboard");
   return 0;
 }
 } // namespace aww::internal::aww_guid

@@ -114,12 +114,10 @@ int aww_git_open_main(const std::vector<std::string>& cmdArgs, aww_git_open_io_d
 
   if (aww::Result res = deps.launch_file_in_browser(webUrl); res.is_failed()) {
     std::cout << "Failed to launch file" << res.error() << "\n";
-    deps.show_notification("aww git open", "Failed to open file in browser");
     return 1;
   }
   std::cout << "Launched file\n";
 
-  deps.show_notification("aww git open", "The file was opened in browser");
   return 0;
 }
 

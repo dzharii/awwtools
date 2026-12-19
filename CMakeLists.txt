@@ -49,7 +49,6 @@ set(SOURCES          # All .cpp files in src/
     src/internal/aww-run.cpp
     src/internal/aww-tag.cpp
     src/internal/aww-term.cpp
-    src/internal/aww-toast.cpp
     src/internal/aww-stuff.cpp
     
     #nf78vfbcr2j new aww tool? add sources here!
@@ -66,12 +65,10 @@ endif()
 if(WIN32)
     list(APPEND SOURCES
         src/aww-common-windows.cpp
-        src/aww-banner-windows.cpp
     )
 elseif(UNIX)
     list(APPEND SOURCES
         src/aww-common-linux.cpp
-        src/aww-banner-linux.cpp
     )
 else()
     list(APPEND SOURCES src/aww-common-unknown.cpp)
@@ -139,18 +136,6 @@ target_link_libraries(
     spdlog::spdlog
 )
 
-if(WIN32)
-    target_include_directories(${LIBRARY_NAME} PUBLIC
-        ${CMAKE_CURRENT_SOURCE_DIR}/third-party/wintoast-5e441fd/src
-    )
-
-    add_subdirectory(
-     ${CMAKE_CURRENT_SOURCE_DIR}/third-party/wintoast-5e441fd
-    )
-
-    target_link_libraries(${LIBRARY_NAME} PUBLIC wintoastlib)
-endif()
-
 
 if(EXISTS "${CMAKE_SOURCE_DIR}/.env")
     file(STRINGS "${CMAKE_SOURCE_DIR}/.env" ENV_FILE_CONTENTS)
@@ -202,12 +187,6 @@ target_link_libraries(aww-run PRIVATE ${LIBRARY_NAME})  # Link the executable to
 target_set_warnings(aww-run ENABLE ALL AS_ERROR ALL DISABLE Annoying) # Set warnings (if needed).
 target_enable_lto(aww-run optimized)  # enable link-time-optimization if available for non-debug configurations
 
-## Aww toast
-add_executable(aww-toast app/aww-toast.cpp)   # Name of exec. and location of file.
-target_link_libraries(aww-toast PRIVATE ${LIBRARY_NAME})  # Link the executable to library (if it uses it).
-target_set_warnings(aww-toast ENABLE ALL AS_ERROR ALL DISABLE Annoying) # Set warnings (if needed).
-target_enable_lto(aww-toast optimized)  # enable link-time-optimization if available for non-debug configurations
-
 ## Aww term
 add_executable(aww-term app/aww-term.cpp)   # Name of exec. and location of file.
 target_link_libraries(aww-term PRIVATE ${LIBRARY_NAME})  # Link the executable to library (if it uses it).
@@ -255,7 +234,6 @@ set(PROJECTS
     aww-git-open
     aww-date
     aww-run
-    aww-toast
     aww-term
     aww-open
     aww-create

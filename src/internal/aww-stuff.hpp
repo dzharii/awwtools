@@ -12,15 +12,10 @@ namespace aww::internal::aww_stuff {
 class aww_stuff_io_dependencies_interface {
 public:
   virtual ~aww_stuff_io_dependencies_interface() = default;
-
-  virtual void show_notification(const std::string& title, const std::string& message) = 0;
 };
 
 class aww_stuff_io_dependencies : public aww_stuff_io_dependencies_interface {
 public:
-  void show_notification(const std::string& title, const std::string& message) override {
-    aww::os::actions::show_notification(title, message);
-  }
 };
 
 int aww_stuff_main(const std::vector<std::string>& cmdArgs, aww_stuff_io_dependencies_interface& deps);

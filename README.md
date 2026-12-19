@@ -91,7 +91,7 @@ cd awwtools
 ./cmake-b-release.sh    # or ./cmake-b-debug.sh
 ```
 
-**Dependencies:** CMake `FetchContent` pulls `awwlib` (orphan branch `vendor-2026-12-19` in this repository), `fmt` (`11.2.0`), and `spdlog` (`v1.17.0`). `clip-1.5` and Windows-only `wintoast-5e441fd` are vendored in `third-party/`.
+**Dependencies:** CMake `FetchContent` pulls `awwlib` (orphan branch `vendor-2026-12-19` in this repository), `fmt` (`11.2.0`), and `spdlog` (`v1.17.0`). `clip-1.5` is vendored in `third-party/`.
 
 > **Hint (`awwlib` edits):** To inspect or modify `awwlib` locally without disturbing your main checkout, add a worktree for the vendor branch and point CMake at it:
 > ```bash
@@ -106,4 +106,3 @@ cd awwtools
 - [Clip Library](https://github.com/dacap/clip) by David Capello is a library to copy/retrieve content to/from the clipboard/pasteboard.
 - [{fmt}](https://github.com/fmtlib/fmt) is an open-source formatting library providing a fast and safe alternative to C stdio and C++ iostreams.
 - [spdlog](https://github.com/gabime/spdlog) library is a fast, header-only C++ logging library that supports both synchronous and asynchronous logging, offering a simple, extensible API for high-performance logging with various formatting options and output targets.
-- [WinToast](https://github.com/mohabouje/WinToast) is a lightweight C++ library for displaying native Windows toast notifications with customizable templates and event handling.

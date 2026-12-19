@@ -16,7 +16,6 @@ public:
 
   virtual std::string get_date_yyyymmdd() = 0;
   virtual bool clipboard_set_text(const std::string& text) = 0;
-  virtual void show_notification(const std::string& title, const std::string& message) = 0;
 };
 
 class aww_date_io_dependencies : public aww_date_io_dependencies_interface {
@@ -27,10 +26,6 @@ public:
 
   bool clipboard_set_text(const std::string& text) override {
     return clip::set_text(text);
-  }
-
-  void show_notification(const std::string& title, const std::string& message) override {
-    aww::os::actions::show_notification(title, message);
   }
 };
 

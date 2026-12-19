@@ -47,12 +47,6 @@ public:
   };
   int fs_write_lines_called = 0;
 
-  std::function<void(int, const std::string&, const std::string&)> show_notification_stub =
-      [this](int callCount, const std::string& title, const std::string& message) {
-
-      };
-  int show_notification_called = 0;
-
   std::string get_date_yyyymmdd() override {
     get_date_yyyymmdd_called += 1;
     return get_date_yyyymmdd_stub(get_date_yyyymmdd_called);
@@ -88,11 +82,6 @@ public:
                              const std::vector<std::string>& lines) override {
     fs_write_lines_called += 1;
     return fs_write_lines_stub(fs_write_lines_called, filePath, lines);
-  }
-
-  void show_notification(const std::string& title, const std::string& message) override {
-    show_notification_called += 1;
-    show_notification_stub(show_notification_called, title, message);
   }
 };
 
