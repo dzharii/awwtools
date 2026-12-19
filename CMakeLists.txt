@@ -5,7 +5,7 @@
 #
 # For many purposes, you may not need to change anything about this file.
 
-cmake_minimum_required(VERSION 3.14)
+cmake_minimum_required(VERSION 3.22)
 
 # Set project name, version and laguages here. (change as needed)
 project(AwwTools VERSION 0.0.1 LANGUAGES CXX)
@@ -108,10 +108,9 @@ add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/third-party/clip-1.5)
 
 FetchContent_Declare(
     awwlib
-    GIT_REPOSITORY https://github.com/dzharii/awwlib-cpp.git
-    GIT_TAG        dmytro_zharii/2024-10-13-dev
-    GIT_SHALLOW TRUE
-    CMAKE_ARGS -DAWWLIB_BUILD_TESTS=OFF -DAWWLIB_BUILD_EXAMPLES=OFF
+    GIT_REPOSITORY https://github.com/dzharii/awwtools.git
+    GIT_TAG        vendor-2026-12-19
+    GIT_SHALLOW    TRUE
 )
 
 FetchContent_MakeAvailable(awwlib)
@@ -121,8 +120,9 @@ FetchContent_MakeAvailable(awwlib)
 
 ## nlohmann_json
 FetchContent_Declare(
-    json 
-    URL https://github.com/nlohmann/json/releases/download/v3.11.3/json.tar.xz
+    json
+    URL https://github.com/nlohmann/json/releases/download/v3.12.0/json.tar.xz
+    DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(json)
 
@@ -130,7 +130,7 @@ FetchContent_MakeAvailable(json)
 FetchContent_Declare(
   fmt
   GIT_REPOSITORY https://github.com/fmtlib/fmt.git
-  GIT_TAG        10.2.1
+  GIT_TAG        11.2.0
   GIT_SHALLOW    TRUE
 )
 FetchContent_MakeAvailable(fmt)
@@ -139,7 +139,7 @@ FetchContent_MakeAvailable(fmt)
 FetchContent_Declare(
   spdlog
   GIT_REPOSITORY https://github.com/gabime/spdlog.git
-  GIT_TAG        v1.13.0
+  GIT_TAG        v1.17.0
   GIT_SHALLOW    TRUE
 )
 set(SPDLOG_BUILD_SHARED OFF CACHE BOOL "Build shared library" FORCE)
