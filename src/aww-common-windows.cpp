@@ -2,6 +2,7 @@
 #include <cctype>
 #include <codecvt>
 #include <filesystem>
+#include <iostream>
 #include <locale>
 #include <sstream>
 #include <string>
