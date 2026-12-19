@@ -2,13 +2,13 @@
 #include <cctype>
 #include <codecvt>
 #include <filesystem>
+#include <iostream>
 #include <locale>
 #include <sstream>
 #include <string>
 
 #include "Windows.h"
 #include "aww-common.hpp"
-#include "wintoastlib.h"
 
 namespace aww::os {
 /**
@@ -106,65 +106,6 @@ aww::Result launch_file(const std::string& path) {
   } else {
     return aww::Result::fail("CreateProcessA failed: Unknown error.");
   }
-}
-
-/* WinToast */
-class WinToastHandlerExample : public WinToastLib::IWinToastHandler {
-public:
-  WinToastHandlerExample() = default;
-  // Public interfaces
-  void toastActivated() const override {
-  }
-
-  void toastActivated(int) const override {
-  }
-
-  void toastDismissed(WinToastDismissalReason) const override {
-  }
-
-  void toastFailed() const override {
-  }
-};
-
-/**
- * @brief Shows system notification. (aww tag #20250511d4)
- */
-aww::Result show_notification(const std::string& title, const std::string& message) {
-  // check title is null
-  if (title.empty()) {
-    return aww::Result::fail("Argument title is empty");
-  }
-  // check message is null
-  if (message.empty()) {
-    return aww::Result::fail("Argument message is empty");
-  }
-
-  auto wintoastDefaultHandler = new WinToastHandlerExample();
-  WinToastLib::WinToast toast;
-
-  toast.setAppName(L"aww");
-  toast.setAppUserModelId(L"aww");
-
-  if (!toast.initialize()) {
-    return aww::Result::fail("Error, your system in not compatible!");
-  }
-
-  WinToastLib::WinToastTemplate templ = WinToastLib::WinToastTemplate(WinToastLib::WinToastTemplate::Text02);
-
-  std::wstring wtitle(title.begin(), title.end());
-  templ.setTextField(wtitle, WinToastLib::WinToastTemplate::FirstLine);
-
-  std::wstring wmessage(message.begin(), message.end());
-  templ.setTextField(wmessage, WinToastLib::WinToastTemplate::SecondLine);
-
-  const int64_t expirationMs = 5000;
-  templ.setExpiration(expirationMs);
-
-  long long int toastId = toast.showToast(templ, wintoastDefaultHandler);
-  if (toastId < 0) {
-    return aww::Result::fail("Error, cannot show the toast notification");
-  }
-  return aww::Result::ok();
 }
 } // namespace aww::os::actions
 

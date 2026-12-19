@@ -29,12 +29,10 @@ int aww_open_main(const std::vector<std::string>& cmdArgs, aww_open_io_dependenc
 
   if (aww::Result res = deps.launch_file(fileToOpen); res.is_failed()) {
     std::cout << "Failed to launch file " << res.error() << "\n";
-    deps.show_notification("aww open", "Failed to open file: " + fileToOpen);
     return 1;
   }
   std::cout << "Launched file"
             << "\n";
-  deps.show_notification("aww open", "The file was opened");
   return 0;
 }
 } // namespace aww::internal::aww_open

@@ -44,11 +44,9 @@ int aww_tag_main(const std::vector<std::string>& cmdArgs) {
   if (clip::set_text(tag)) {
     if (!no_side_effects) {
       spdlog::info("Tag copied to clipboard");
-      aww::os::actions::show_notification("aww tag", "The tag has been copied to the clipboard");
     }
   } else {
     spdlog::error("Failed to copy to clipboard:\n{}", tag);
-    aww::os::actions::show_notification("aww tag", "Failed to copy the tag to the clipboard");
     return 1;
   }
   return 0;

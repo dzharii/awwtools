@@ -33,9 +33,8 @@ namespace constants {
 
 // COMMON COMMANDLINE FLAGS
 const std::string CMD_FLAG_NO_LOGGING = "--aww-no-logging";
-const std::string CMD_FLAG_NO_NOTIFICATIONS = "--aww-no-notifications";
 // The logic of one side effect is to only output the result and do nothing else.
-// this includes CMD_FLAG_NO_LOGGING, CMD_FLAG_NO_NOTIFICATIONS, automatic clipboard copy
+// this includes CMD_FLAG_NO_LOGGING, automatic clipboard copy
 const std::string CMD_FLAG_NO_SIDE_EFFECTS = "--aww-no-side-effects";
 
 // WELL KNOWN NAMES
@@ -197,13 +196,6 @@ namespace aww::os::actions {
  * @return Result of the operation.
  */
 aww::Result launch_file(const std::string&);
-/**
- * @brief Shows a system notification. (aww tag #20250511a8)
- * @param title Notification title.
- * @param message Notification message.
- * @return Result of the operation.
- */
-aww::Result show_notification(const std::string&, const std::string&);
 } // namespace aww::os::actions
 
 namespace aww::os::env {
@@ -343,55 +335,5 @@ namespace aww::util {
  */
 aww::Result get_guid(std::string&);
 } // namespace aww::util
-
-namespace aww::draw {
-class RgbaColor {
-public:
-  RgbaColor(int red, int green, int blue, int alpha) {
-    if (red < 0 || red > 255) {
-      throw std::invalid_argument("red must be between 0 and 255");
-    }
-
-    if (green < 0 || green > 255) {
-      throw std::invalid_argument("green must be between 0 and 255");
-    }
-
-    if (blue < 0 || blue > 255) {
-      throw std::invalid_argument("blue must be between 0 and 255");
-    }
-
-    if (alpha < 0 || alpha > 255) {
-      throw std::invalid_argument("alpha must be between 0 and 255");
-    }
-
-    this->red = red;
-    this->green = green;
-    this->blue = blue;
-    this->alpha = alpha;
-  }
-
-  int get_red() const {
-    return red;
-  }
-
-  int get_green() const {
-    return green;
-  }
-
-  int get_blue() const {
-    return blue;
-  }
-
-  int get_alpha() const {
-    return alpha;
-  }
-
-private:
-  int red;
-  int green;
-  int blue;
-  int alpha;
-};
-} // namespace aww::draw
 
 #endif // AWW_COMMON_HPP

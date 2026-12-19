@@ -7,7 +7,6 @@
 
 #include "aww-common.hpp"
 #include "aww.hpp"
-#include "internal/aww-api.hpp"
 #include "internal/aww-create.hpp"
 #include "internal/aww-date.hpp"
 #include "internal/aww-git-open.hpp"
@@ -18,7 +17,6 @@
 #include "internal/aww-tag.hpp"
 
 #include "internal/aww-term.hpp"
-#include "internal/aww-toast.hpp"
 
 enum class aww_tool {
   none,
@@ -30,8 +28,6 @@ enum class aww_tool {
   run,
   tag,
   term,
-  toast,
-  api,
   stuff,
   
 };
@@ -55,10 +51,6 @@ aww_tool get_aww_tool_by_name(const std::string& aww_tool_name) {
     return aww_tool::tag;
   } else if (aww_tool_name_lower == "aww-term") {
     return aww_tool::term;
-  } else if (aww_tool_name_lower == "aww-toast") {
-    return aww_tool::toast;
-  } else if (aww_tool_name_lower == "aww-api") {
-    return aww_tool::api;
   } else if (aww_tool_name_lower == "aww-stuff") {
     return aww_tool::stuff;
   
@@ -124,13 +116,6 @@ int aww_main(const std::vector<std::string>& cmd_args) {
     }
     case aww_tool::term: {
       return aww::internal::aww_term::aww_term_main(commandline_args);
-    }
-    case aww_tool::toast: {
-      return aww::internal::aww_toast::aww_toast_main(commandline_args);
-    }
-    case aww_tool::api: {
-      aww::internal::aww_api::aww_api_io_dependencies deps;
-      return aww::internal::aww_api::aww_api_main(commandline_args, deps);
     }
     case aww_tool::stuff: {
       aww::internal::aww_stuff::aww_stuff_io_dependencies deps;

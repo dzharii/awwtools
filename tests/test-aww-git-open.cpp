@@ -86,19 +86,6 @@ public:
     launch_file_in_browser_called += 1;
     return launch_file_in_browser_stub(url);
   }
-
-  // show_notification_stub
-  std::function<void(const std::string&, const std::string&)> show_notification_stub =
-      [this](const std::string& title, const std::string& message) {
-        // empty
-      };
-
-  int show_notification_called = 0;
-
-  void show_notification(const std::string& title, const std::string& message) override {
-    show_notification_called += 1;
-    show_notification_stub(title, message);
-  }
 };
 
 TEST_CASE("try_convert_to_git_url accepatance tests") {
